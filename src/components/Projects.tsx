@@ -7,6 +7,7 @@ import { LinkButton } from './LinkButton'
 import { ProjectModal } from './ProjectModal'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
+import { NordlineShowcase } from './NordlineShowcase'
 import { StatusBadge } from './StatusBadge'
 
 function FeaturedCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
@@ -107,8 +108,9 @@ export function Projects() {
   if (!featured) return null
 
   return (
-    <section id="projects" className="relative bg-ink-950 py-28 md:py-40">
-      <div className="container-flint">
+    <section id="projects" className="relative bg-ink-950">
+      <NordlineShowcase game={featured} onOpen={() => setActive(featured)} />
+      <div className="container-flint py-28 md:py-40">
         <SectionHeading
           index="01"
           label="Projects"

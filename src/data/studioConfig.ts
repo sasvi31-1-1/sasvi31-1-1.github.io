@@ -52,6 +52,10 @@ export interface Game {
   pillars: string[]
   links: GameLinks
   featured?: boolean
+  /** One-line hook shown big in the cinematic showcase. */
+  tagline?: string
+  /** Engine / tech line shown as a badge. */
+  engine?: string
 }
 
 export interface TeamMember {
@@ -110,6 +114,8 @@ export const games: Game[] = [
     coverImage: '',
     pillars: ['Simulation', 'Visual immersion', 'Sound presence', 'Unreal Engine 5'],
     featured: true,
+    tagline: 'Feel the mountain. Live the descent.',
+    engine: 'Unreal Engine 5',
     links: {
       steam: '',
       website: '',

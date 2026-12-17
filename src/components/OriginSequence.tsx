@@ -7,10 +7,13 @@ import {
   F0,
   F1,
   F3,
-  FLINT_LEFT,
-  FLINT_LEFT_FACETS,
-  FLINT_RIGHT,
-  FLINT_RIGHT_FACETS,
+  FLINT_BODY,
+  FLINT_CORTEX,
+  FLINT_FACETS,
+  FLINT_GLINT,
+  FLINT_PITS,
+  FLINT_RIPPLES,
+  STEEL_PATH,
   FLIGHT_PATH,
   FOLD_SCALE,
   PAPER,
@@ -113,6 +116,11 @@ export function OriginSequence() {
       const cam = { s: 1, cx: 800, cy: 450 }
       const pl = { x: 800, y: 450, rot: -3, sc: 1, fp: 0 }
       const sp = { t: 0 }
+      // act 1 actors: the flint nodule and the fire steel
+      const fl = { x: -160, y: 0, rot: 0, op: 0 }
+      const stl = { x: 470, y: -330, rot: -32, op: 0 }
+      const flintEl = one<SVGGElement>('.shardL')
+      const steelEl = one<SVGGElement>('.shardR')
       const fo = { k: 1 }
       const halfEls = all<SVGGElement>('.half')
 
@@ -143,6 +151,12 @@ export function OriginSequence() {
         }
         planeEl.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(4)})`)
         planeEl.setAttribute('opacity', op.toFixed(3))
+
+        // flint & steel
+        flintEl.setAttribute('transform', `translate(${fl.x.toFixed(1)} ${fl.y.toFixed(1)}) rotate(${fl.rot.toFixed(2)})`)
+        flintEl.setAttribute('opacity', fl.op.toFixed(3))
+        steelEl.setAttribute('transform', `translate(${stl.x.toFixed(1)} ${stl.y.toFixed(1)}) rotate(${stl.rot.toFixed(2)})`)
+        steelEl.setAttribute('opacity', stl.op.toFixed(3))
 
         // fold: close/open both halves around the keel
         for (const h of halfEls) h.setAttribute('transform', `scale(${fo.k.toFixed(4)} 1)`)
@@ -203,16 +217,17 @@ export function OriginSequence() {
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
       tl.eventCallback('onUpdate', render)
 
-      const shardL = one('.shardL')
-      const shardR = one('.shardR')
-
       /* ── ACT 1 · STRIKE (0 → 22) ───────────────────────────────────── */
-      tl.fromTo(shardL, { x: -450, rotation: -4 }, { x: -16, rotation: 0, duration: 13, ease: 'power2.in' }, 0)
-      tl.fromTo(shardR, { x: 450, rotation: 3 }, { x: 16, rotation: 0, duration: 13, ease: 'power2.in' }, 0)
-      // contact: a hard squeeze…
-      tl.to(shardL, { x: -5, duration: 1, ease: 'power3.out' }, 13)
-      tl.to(shardR, { x: 5, duration: 1, ease: 'power3.out' }, 13)
-      // …flash, flare…
+      // the flint settles into frame…
+      tl.fromTo(fl, { x: -160, op: 0 }, { x: 0, op: 1, duration: 7, ease: 'power2.out' }, 0)
+      tl.fromTo(stl, { op: 0 }, { op: 1, duration: 4 }, 1)
+      // …the steel winds in from above and accelerates into the edge…
+      tl.fromTo(stl, { x: 470, y: -330, rot: -32 }, { x: 10, y: -6, rot: -12, duration: 13, ease: 'power3.in' }, 0)
+      // …and scrapes through, following through past the stone.
+      tl.to(stl, { x: -170, y: 200, rot: -2, duration: 2.6, ease: 'power3.out' }, 13)
+      tl.to(fl, { x: -10, rot: -2.5, duration: 1.2, ease: 'power3.out' }, 13)
+      tl.fromTo(one('.steelEdge'), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.8)
+      tl.to(one('.steelEdge'), { opacity: 0, duration: 3 }, 13.4)
       tl.fromTo(one('.flash'), { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1.05, duration: 0.9, ease: 'power4.out' }, 13)
       tl.to(one('.flash'), { opacity: 0, scale: 1.9, duration: 3.4, ease: 'power2.out' }, 13.9)
       tl.fromTo(one('.flare'), { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power4.out' }, 13)
@@ -220,10 +235,8 @@ export function OriginSequence() {
       // …and the burst.
       tl.fromTo(sp, { t: 0 }, { t: 1, duration: 8.2, ease: 'none' }, 13.3)
       // recoil, then the stones leave the frame.
-      tl.to(shardL, { x: -44, rotation: -1.5, duration: 5, ease: 'power2.out' }, 14.2)
-      tl.to(shardR, { x: 40, rotation: 1.2, duration: 5, ease: 'power2.out' }, 14.2)
-      tl.to(shardL, { x: -760, opacity: 0, duration: 8, ease: 'power2.in' }, 19.4)
-      tl.to(shardR, { x: 760, opacity: 0, duration: 8, ease: 'power2.in' }, 19.4)
+      tl.to(fl, { x: -60, op: 0, duration: 7, ease: 'power2.in' }, 19)
+      tl.to(stl, { x: -260, y: 620, op: 0, duration: 7, ease: 'power2.in' }, 17)
 
       /* ── ACT 2 · BLUEPRINT (22 → 50) ───────────────────────────────── */
       // the paper grows out of the spark, radially
@@ -383,14 +396,30 @@ export function OriginSequence() {
       >
         <defs>
           <linearGradient id="oStoneL" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#434d56" />
-            <stop offset="0.6" stopColor="#1d2226" />
+            <stop offset="0" stopColor="#4a5863" />
+            <stop offset="0.45" stopColor="#1a2229" />
             <stop offset="1" stopColor="#111315" />
           </linearGradient>
           <linearGradient id="oStoneR" x1="1" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#38424a" />
             <stop offset="0.6" stopColor="#191d20" />
             <stop offset="1" stopColor="#0e1012" />
+          </linearGradient>
+          <linearGradient id="oCortex" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#d8d0c0" />
+            <stop offset="1" stopColor="#a79f90" />
+          </linearGradient>
+          <linearGradient id="oSteel" x1="0" y1="-104" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#e3e8ea" />
+            <stop offset="0.3" stopColor="#8b959b" />
+            <stop offset="0.55" stopColor="#3b4248" />
+            <stop offset="0.78" stopColor="#a9b2b7" />
+            <stop offset="1" stopColor="#5c656b" />
+          </linearGradient>
+          <linearGradient id="oEdgeHot" x1="-12" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fff1d6" />
+            <stop offset="0.4" stopColor="#ffb468" />
+            <stop offset="1" stopColor="#e8672a" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="oFlash">
             <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
@@ -564,18 +593,28 @@ export function OriginSequence() {
           {/* ── flints, sparks, flash (act 1) ─────────────────────── */}
           <g transform="translate(800 450)">
             <g className="shardL">
-              <polygon points={FLINT_LEFT} fill="url(#oStoneL)" stroke="#ece7dd" strokeOpacity="0.34" strokeLinejoin="round" />
-              {FLINT_LEFT_FACETS.map((d, i) => (
-                <path key={i} d={d} fill="none" stroke="#ece7dd" strokeOpacity="0.16" />
-              ))}
-              <path d="M-8 -92 L-14 88" stroke="#ece7dd" strokeOpacity="0.8" strokeWidth="1.4" />
+              <g transform="scale(1.25)">
+                <polygon points={FLINT_BODY} fill="url(#oStoneL)" stroke="#ece7dd" strokeOpacity="0.28" strokeLinejoin="round" />
+                <path d={FLINT_CORTEX} fill="url(#oCortex)" />
+                {FLINT_PITS.map(([x, y, r], i) => (
+                  <circle key={i} cx={x} cy={y} r={r} fill="#6e675b" opacity="0.5" />
+                ))}
+                {FLINT_FACETS.map((d, i) => (
+                  <path key={i} d={d} fill="none" stroke="#ece7dd" strokeOpacity="0.14" />
+                ))}
+                {FLINT_RIPPLES.map((d, i) => (
+                  <path key={i} d={d} fill="none" stroke="#a9c0cc" strokeOpacity={0.22 - i * 0.03} strokeWidth="1.1" />
+                ))}
+                <polygon points={FLINT_GLINT} fill="#e6eef0" opacity="0.1" />
+                <path d="M4 -6 L-26 -84 M4 -6 L-6 34" stroke="#ece7dd" strokeOpacity="0.75" strokeWidth="1.2" />
+              </g>
             </g>
             <g className="shardR">
-              <polygon points={FLINT_RIGHT} fill="url(#oStoneR)" stroke="#ece7dd" strokeOpacity="0.34" strokeLinejoin="round" />
-              {FLINT_RIGHT_FACETS.map((d, i) => (
-                <path key={i} d={d} fill="none" stroke="#ece7dd" strokeOpacity="0.16" />
-              ))}
-              <path d="M8 -80 L12 72" stroke="#ece7dd" strokeOpacity="0.8" strokeWidth="1.4" />
+              <g transform="scale(1.25)">
+                <path d={STEEL_PATH} fill="url(#oSteel)" stroke="#0b0c0d" strokeOpacity="0.8" strokeWidth="1" />
+                <path d="M64 -104 L196 -104 M-14 -28 L210 -28" stroke="#fff" strokeOpacity="0.45" strokeWidth="0.8" />
+                <line className="steelEdge" x1="-12" y1="0" x2="160" y2="0" stroke="url(#oEdgeHot)" strokeWidth="2.4" opacity="0" />
+              </g>
             </g>
 
             {sparks.map((_, i) => (
