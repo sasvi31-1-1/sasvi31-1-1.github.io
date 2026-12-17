@@ -66,8 +66,7 @@ export const studioInfo: StudioInfo = {
   name: 'Flint Interactive',
   shortName: 'FLINT',
   tagline: 'Built to ignite.',
-  // PLACEHOLDER — replace with the real studio address.
-  email: 'contact@flintinteractive.example',
+  email: 'hello.flintinteractive@outlook.com',
   // PLACEHOLDER — replace with the real location.
   location: 'Italy',
   foundingContext:
