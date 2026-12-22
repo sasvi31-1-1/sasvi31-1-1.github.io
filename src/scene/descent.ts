@@ -242,6 +242,20 @@ function skiTexture() {
   return t
 }
 
+/** Soft round sprite, so airborne snow is never a square. */
+function puffTexture() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 64
+  const x = c.getContext('2d')!
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32)
+  g.addColorStop(0, 'rgba(255,255,255,1)')
+  g.addColorStop(0.35, 'rgba(255,255,255,0.55)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  x.fillStyle = g
+  x.fillRect(0, 0, 64, 64)
+  return new THREE.CanvasTexture(c)
+}
+
 export interface DescentOptions {
   onTelemetry?: (kmh: number, altitude: number) => void
   still?: boolean
@@ -404,6 +418,7 @@ export function createDescent(canvas: HTMLCanvasElement, opts: DescentOptions = 
   scene.add(skis)
 
   // airborne snow
+  const puff = puffTexture()
   const FL = small ? 260 : 520
   const fp = new Float32Array(FL * 3)
   const fr = seeded(3)
@@ -416,7 +431,7 @@ export function createDescent(canvas: HTMLCanvasElement, opts: DescentOptions = 
   flakeGeo.setAttribute('position', new THREE.BufferAttribute(fp, 3))
   const flakes = new THREE.Points(
     flakeGeo,
-    new THREE.PointsMaterial({ color: '#ffffff', size: 0.035, transparent: true, opacity: 0.75, depthWrite: false, fog: false }),
+    new THREE.PointsMaterial({ color: '#ffffff', size: 0.06, map: puff, transparent: true, opacity: 0.75, depthWrite: false, fog: false }),
   )
   flakes.frustumCulled = false
   scene.add(flakes)
@@ -429,7 +444,7 @@ export function createDescent(canvas: HTMLCanvasElement, opts: DescentOptions = 
   sprayGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3))
   const spray = new THREE.Points(
     sprayGeo,
-    new THREE.PointsMaterial({ color: '#f6fbff', size: 0.05, transparent: true, opacity: 0.6, depthWrite: false }),
+    new THREE.PointsMaterial({ color: '#f6fbff', size: 0.16, map: puff, transparent: true, opacity: 0.55, depthWrite: false }),
   )
   spray.frustumCulled = false
   scene.add(spray)

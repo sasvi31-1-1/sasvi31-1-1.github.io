@@ -54,7 +54,7 @@ export function Hero() {
         aria-hidden
         className={`absolute inset-0 -z-20 h-full w-full transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}
       />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-[#0a2a48]/70 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[55%] bg-gradient-to-b from-[#0a2a48]/80 via-[#0a2a48]/45 to-transparent" />
 
       <div className="wrap pt-6 md:pt-8">
         <h1 className="title wide">{game.title}</h1>
