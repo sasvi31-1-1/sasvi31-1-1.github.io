@@ -10,7 +10,7 @@ npm run build    # build di produzione in /dist
 ```
 
 ## Contenuti
-Tutto ciò che cambia (studio, social, giochi, team, testi) è in **`src/data/studioConfig.ts`**.
+Tutto ciò che cambia (studio, social, gioco, testi) è in **`src/data/studioConfig.ts`**.
 
 ## Pubblicazione
 Ogni push su `main` esegue `.github/workflows/deploy.yml` e pubblica su GitHub Pages.

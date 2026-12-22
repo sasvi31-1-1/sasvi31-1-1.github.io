@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight, Play } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Game } from '../data/studioConfig'
 import { mulberry32 } from '../lib/originGeometry'
 import { usePrefersReducedMotion } from '../hooks/useMediaQuery'
@@ -452,8 +452,7 @@ export function NordlineShowcase({ game, onOpen }: { game: Game; onOpen: () => v
           <div className="flex flex-col gap-7">
             <div>
               <p className="label flex flex-wrap items-center gap-x-3 gap-y-2 text-[#e6eef0]/75">
-                <span className="flex items-center gap-2 text-bone"><span className="h-1.5 w-1.5 rounded-full bg-ember" />Flagship</span>
-                <span>{game.status}</span>
+                <span className="flex items-center gap-2 text-bone"><span className="h-1.5 w-1.5 rounded-full bg-ember" />{game.status}</span>
                 <span className="text-[#e6eef0]/35">/</span>
                 <span>{game.platforms.join(' · ')}</span>
                 {game.engine && (
@@ -469,16 +468,10 @@ export function NordlineShowcase({ game, onOpen }: { game: Game; onOpen: () => v
 
             <div className="flex flex-wrap gap-3 whitespace-nowrap">
               <button type="button" className="btn btn-solid" onClick={onOpen}>
-                Open dossier
+                About the game
                 <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden />
               </button>
-              {game.links.trailer ? (
-                <a href={game.links.trailer} target="_blank" rel="noopener noreferrer" className="btn border-[#e6eef0]/40 bg-ink-950/30 backdrop-blur">
-                  <Play size={14} strokeWidth={1.5} aria-hidden /> Trailer
-                </a>
-              ) : (
-                <LinkButton label="Trailer" url="" />
-              )}
+              <LinkButton label="Trailer" url={game.links.trailer} />
               <LinkButton label="Steam" url={game.links.steam} />
             </div>
           </div>

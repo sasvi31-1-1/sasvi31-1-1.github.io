@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Play, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import type { Game } from '../data/studioConfig'
-import { CoverArt } from './CoverArt'
 import { LinkButton } from './LinkButton'
-import { StatusBadge } from './StatusBadge'
 import { useScroll } from './SmoothScroll'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -75,7 +73,7 @@ export function ProjectModal({ game, onClose }: { game: Game; onClose: () => voi
     >
       <button
         type="button"
-        aria-label="Close dossier"
+        aria-label="Close"
         tabIndex={-1}
         onClick={onClose}
         className="absolute inset-0 cursor-default bg-ink-950/80 backdrop-blur-md"
@@ -95,8 +93,7 @@ export function ProjectModal({ game, onClose }: { game: Game; onClose: () => voi
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-ink-900/90 px-5 py-3.5 backdrop-blur-md sm:px-8">
           <p className="label text-dust">
-            Project dossier <span className="mx-2 text-line-strong">/</span>
-            <span className="text-ash">{game.codename || game.id.toUpperCase()}</span>
+            About the game
           </p>
           <button
             ref={closeRef}
@@ -108,60 +105,26 @@ export function ProjectModal({ game, onClose }: { game: Game; onClose: () => voi
           </button>
         </div>
 
-        {/* media slot */}
-        <div className="relative">
-          <CoverArt game={game} className="aspect-[16/8]" />
-          {game.links.trailer && (
-            <a
-              href={game.links.trailer}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group absolute inset-0 flex items-center justify-center"
-              aria-label={`Watch the ${game.title} trailer`}
-            >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-bone/60 bg-ink-950/50 backdrop-blur transition-transform duration-500 group-hover:scale-110">
-                <Play size={20} strokeWidth={1.5} className="translate-x-px" />
-              </span>
-            </a>
-          )}
-          {!game.links.trailer && (
-            <span className="label absolute bottom-4 left-5 text-dust sm:left-8">Media — coming soon</span>
-          )}
-        </div>
+        {game.coverImage && <img src={game.coverImage} alt={game.title} className="aspect-[16/8] w-full object-cover" />}
 
         <div className="grid gap-10 p-5 sm:p-8 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <StatusBadge status={game.status} />
-            <h3 id={titleId} className="display mt-6 text-[clamp(2.4rem,6vw,5rem)] text-bone">
+            <h3 id={titleId} className="display text-[clamp(2.4rem,6vw,5rem)] text-bone">
               {game.title}
             </h3>
-            {game.codename && game.title !== 'UNANNOUNCED' && (
-              <p className="label mt-4 text-dust">
-                {game.codename} <span className="mx-1 text-ember">→</span> {game.title}
-              </p>
-            )}
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-ash">
               {game.fullDescription.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
-            {game.pillars.length > 0 && (
-              <ul className="mt-8 flex flex-wrap gap-2">
-                {game.pillars.map((p) => (
-                  <li key={p} className="label border border-line px-3 py-2 text-ash">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
 
           <div className="lg:col-span-5">
             <dl>
               <Spec k="Status" v={game.status} />
               <Spec k="Genre" v={game.genre} />
-              <Spec k="Platforms" v={game.platforms.join(' · ')} />
-              {game.codename && <Spec k="Codename" v={game.codename} />}
+              <Spec k="Platform" v={game.platforms.join(' · ')} />
+              {game.engine && <Spec k="Engine" v={game.engine} />}
             </dl>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton label="Steam" url={game.links.steam} />
