@@ -1,68 +1,241 @@
 @import 'tailwindcss';
 
-/* NORDLINE: snow, shadow on snow, alpine sky. One type family. */
+/*
+ * FLINT — visual system
+ * ---------------------
+ * Surfaces: cold, slightly blue-green stone blacks (the body of the flint).
+ * Text:     warm bone (the chalky cortex of the stone) — never pure white.
+ * Accent:   ONE ember orange. It only appears where a spark would: a status
+ *           dot, a hairline split, a hover edge. Never as a fill for large areas.
+ */
 @theme {
-  --color-snow: #f3f7fa;
-  --color-shade: #dce7ef;
-  --color-ink: #0f2230;
-  --color-slate: #46606f;
-  --color-sky: #1d5f8f;
-  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-ink-950: #0a0b0c;
+  --color-ink-900: #0f1113;
+  --color-ink-850: #131517;
+  --color-ink-800: #17191c;
+  --color-ink-700: #1f2327;
+  --color-ink-600: #2b3036;
+
+  --color-bone: #ece7dd;
+  --color-ash: #a6a59e;
+  --color-dust: #7d7f7a;
+
+  --color-ember: #e8672a;
+  --color-ember-hot: #ffb468;
+  --color-spark: #fff1d6;
+
+  --color-line: rgb(236 231 221 / 0.12);
+  --color-line-strong: rgb(236 231 221 / 0.24);
+
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @layer base {
   html {
-    background: var(--color-snow);
-    color: var(--color-ink);
-    scroll-behavior: smooth;
+    background: var(--color-ink-950);
+    color: var(--color-bone);
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-ink-600) var(--color-ink-950);
   }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   body {
+    margin: 0;
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background: var(--color-ink-950);
     overflow-x: clip;
   }
+
   ::selection {
-    background: var(--color-sky);
-    color: #fff;
+    background: var(--color-ember);
+    color: var(--color-ink-950);
   }
+
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 1px solid var(--color-ember);
     outline-offset: 4px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
 @layer components {
-  .wrap {
-    --pad: clamp(1.25rem, 4vw, 4rem);
-    padding-inline: var(--pad);
-  }
-  /* The name spans the page margins exactly (NORDLINE is about 6.35em wide). */
-  .title {
-    font-size: calc((100vw - 2 * var(--pad)) / 6.4);
-    margin-left: -0.075em;
-    white-space: nowrap;
-  }
-  .wide {
-    font-variation-settings: 'wdth' 122;
-    font-weight: 750;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
+  /* Display type: expanded grotesque, tight, uppercase. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 118%;
+    font-variation-settings: 'wdth' 118;
+    letter-spacing: -0.025em;
+    line-height: 0.9;
+    text-transform: uppercase;
     text-wrap: balance;
   }
-  .link {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.3em;
+
+  /* Meta labels: mono, small, spaced. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
   }
-  .link:hover {
-    text-decoration-thickness: 2px;
+
+  .container-flint {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--color-line);
+  }
+  .hairline-b {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  /* Button: sharp, hairline, a single ember edge on hover. */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--color-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    background: transparent;
+    transition:
+      border-color 0.35s var(--ease-out-quart),
+      background-color 0.35s var(--ease-out-quart),
+      color 0.35s var(--ease-out-quart);
+  }
+  @media (min-width: 640px) {
+    .btn {
+      padding: 0.95rem 1.4rem;
+    }
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    height: 1px;
+    background: var(--color-ember);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .btn:hover:not([aria-disabled='true']):not(:disabled),
+  .btn:focus-visible {
+    border-color: var(--color-bone);
+    background: rgb(236 231 221 / 0.04);
+  }
+  .btn:hover:not([aria-disabled='true']):not(:disabled)::after,
+  .btn:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .btn[aria-disabled='true'],
+  .btn:disabled {
+    color: var(--color-dust);
+    border-color: var(--color-line);
+    cursor: not-allowed;
+  }
+  .btn-solid {
+    background: var(--color-bone);
+    color: var(--color-ink-950);
+    border-color: var(--color-bone);
+  }
+  .btn-solid:hover:not([aria-disabled='true']):not(:disabled),
+  .btn-solid:focus-visible {
+    background: #fff;
+    border-color: #fff;
+  }
+}
+
+/* Static tactile grain. One fixed layer, no animation, no repaint on scroll. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+}
+
+/* Blinking terminal cursor inside the monitor. */
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1.1s steps(1) infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .pulse-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
